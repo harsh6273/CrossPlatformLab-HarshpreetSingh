@@ -1,0 +1,35 @@
+name: "Multi-OS Testing - Harsh"
+on:
+  push:
+    branches:
+      - master
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testing on Ubuntu
+        run: echo "Testing on Ubuntu..."
+      - name: Show OS Info
+        run: uname -a
+      - name: Create test file
+        run: echo "Ubuntu test by Harsh" > test-ubuntu.txt
+      - name: Display file
+        run: cat test-ubuntu.txt
+      - name: Done
+        run: echo "Ubuntu tests completed"
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Testing on Windows
+        run: echo "Testing on Windows..."
+      - name: Show OS Info
+        shell: pwsh
+        run: systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
+      - name: Create test file
+        shell: pwsh
+        run: '"Windows test by Harsh" | Out-File test-windows.txt'
+      - name: Display file
+        shell: pwsh
+        run: Get-Content test-windows.txt
+      - name: Done
+        run: echo "Windows tests completed"
